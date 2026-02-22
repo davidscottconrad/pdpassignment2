@@ -1,17 +1,109 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.util.List;
+import java.util.Map;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+/**
+ * Driver class demonstrating the bird conservatory system.
+ */
+public class Main {
+
+    public static void main(String[] args) {
+
+        Conservatory conservatory = new Conservatory();
+
+        // 🦉 Owl
+        Bird owl = new Owl(
+                "Snowy Owl",
+                "Owl",
+                false,
+                2,
+                List.of(FoodType.SMALL_MAMMALS, FoodType.INSECTS)
+        );
+
+        // 🦜 Parrot
+        Bird parrot = new Parrot(
+                "African Grey",
+                "Parrot",
+                false,
+                2,
+                List.of(FoodType.FRUIT, FoodType.NUTS, FoodType.SEEDS),
+                100,
+                "Hello!"
+        );
+
+        // 🦅 Bird of Prey
+        Bird eagle = new BirdOfPrey(
+                "Bald Eagle",
+                "Eagle",
+                false,
+                2,
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS)
+        );
+
+        // 🥝 Flightless Bird
+        Bird kiwi = new FlightlessBird(
+                "Kiwi",
+                "Kiwi",
+                false,
+                0,
+                List.of(FoodType.INSECTS, FoodType.LARVAE)
+        );
+
+        // 🦆 Waterfowl
+        Bird duck = new Waterfowl(
+                "Mallard Duck",
+                "Duck",
+                false,
+                2,
+                List.of(FoodType.SEEDS, FoodType.AQUATIC_INVERTEBRATES),
+                "Freshwater Lake"
+        );
+
+        // 🌊 Shorebird
+        Bird puffin = new Shorebird(
+                "Horned Puffin",
+                "Puffin",
+                false,
+                2,
+                List.of(FoodType.FISH, FoodType.AQUATIC_INVERTEBRATES),
+                "Ocean Coast"
+        );
+
+        // 🏥 Rescue birds
+        conservatory.rescueBird(owl);
+        conservatory.rescueBird(parrot);
+        conservatory.rescueBird(eagle);
+        conservatory.rescueBird(kiwi);
+        conservatory.rescueBird(duck);
+        conservatory.rescueBird(puffin);
+
+        // 🔍 Lookup (by species)
+        System.out.println("Owl is in Aviary: "
+                + conservatory.findBird("Owl"));
+
+        // 🪧 Signs for first few aviaries
+        System.out.println("\n--- Aviary Signs ---");
+        for (int i = 0; i < 6; i++) {
+            System.out.println("Aviary " + i + ":");
+            System.out.println(conservatory.getAviarySign(i));
+            System.out.println();
+        }
+
+        // 🗺️ Map of aviaries
+        System.out.println("--- Conservatory Map ---");
+        System.out.println(conservatory.getMap());
+
+        // 📖 Alphabetical index
+        System.out.println("--- Bird Index ---");
+        System.out.println(conservatory.getIndex());
+
+        // 🍽️ Food inventory
+        Map<FoodType, Integer> inventory = conservatory.getFoodInventory();
+
+        System.out.println("--- Food Inventory ---");
+        for (Map.Entry<FoodType, Integer> entry : inventory.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
         }
     }
 }
