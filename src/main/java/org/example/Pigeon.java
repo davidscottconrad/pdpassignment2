@@ -3,11 +3,6 @@ package org.example;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Represents pigeons (doves), known for feeding their young "bird milk"
- * similar to mammal milk. Tracks domestication status, plumage colors,
- * and any trained behaviors.
- */
 public class Pigeon extends Bird {
 
     private static final String BEAK_TYPE = "Short";

@@ -14,7 +14,8 @@ public class WaterfowlTest {
                 false,
                 2,
                 List.of(FoodType.SEEDS, FoodType.AQUATIC_INVERTEBRATES),
-                "Freshwater Lake"
+                "Freshwater Lake",
+                10
         );
     }
 
@@ -47,7 +48,28 @@ public class WaterfowlTest {
                         false,
                         2,
                         List.of(FoodType.SEEDS, FoodType.FISH),
-                        null
+                        null,
+                        10
+                )
+        );
+    }
+
+    @Test
+    void testValidDiveDepth() {
+        assertEquals(10, duck().getDiveDepth());
+    }
+
+    @Test
+    void testNegativeDiveDepthFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Waterfowl(
+                        "Mallard Duck",
+                        "Duck",
+                        false,
+                        2,
+                        List.of(FoodType.SEEDS, FoodType.AQUATIC_INVERTEBRATES),
+                        "Freshwater Lake",
+                        -1
                 )
         );
     }

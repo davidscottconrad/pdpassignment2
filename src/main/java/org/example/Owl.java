@@ -2,9 +2,6 @@ package org.example;
 
 import java.util.List;
 
-/**
- * Represents owls.
- */
 public class Owl extends Bird {
 
     private static final String BEAK_TYPE = "Hooked";

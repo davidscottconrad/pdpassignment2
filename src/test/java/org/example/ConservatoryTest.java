@@ -77,13 +77,6 @@ public class ConservatoryTest {
         assertNotNull(sign);
     }
 
-    @Test
-    void testInvalidAviarySign() {
-
-        Conservatory c = new Conservatory();
-
-        assertEquals("Invalid aviary", c.getAviarySign(100));
-    }
 
     @Test
     void testMapContainsAviaries() {

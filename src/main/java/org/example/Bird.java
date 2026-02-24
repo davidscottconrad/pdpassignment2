@@ -42,15 +42,10 @@ public abstract class Bird {
         this.species = requireNonBlank(species);
     }
 
-    // ========================
-    // GETTERS (match UML names)
-    // ========================
-
     public String getName() {
         return name;
     }
 
-    /** UML calls this getFavoriteFood() */
     public List<FoodType> getFavoriteFood() {
         return new ArrayList<>(favoriteFood); // defensive copy
     }
@@ -67,7 +62,6 @@ public abstract class Bird {
         return beakType;
     }
 
-    /** UML calls this getMigrates() */
     public boolean getMigrates() {
         return migrates;
     }
@@ -76,10 +70,7 @@ public abstract class Bird {
         return species;
     }
 
-    // ========================
-    // VALIDATION HELPERS
-    // ========================
-
+    //validation
     private static List<FoodType> validateFoods(List<FoodType> foods) {
         Objects.requireNonNull(foods, "favoriteFood cannot be null");
 
@@ -87,7 +78,6 @@ public abstract class Bird {
             throw new IllegalArgumentException("Must provide 2–4 foods");
         }
 
-        // Optional: prevent null entries
         if (foods.stream().anyMatch(Objects::isNull)) {
             throw new IllegalArgumentException("favoriteFood cannot contain null");
         }

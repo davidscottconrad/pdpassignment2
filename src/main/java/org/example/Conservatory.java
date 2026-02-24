@@ -3,7 +3,7 @@ package org.example;
 import java.util.*;
 
 /**
- * Represents a conservatory that houses up to 20 aviaries of birds.
+ * Represents a conservatory that houses 20 birds.
  */
 public class Conservatory {
 
@@ -17,7 +17,7 @@ public class Conservatory {
     }
 
     /**
-     * Rescue a bird and place it into a suitable aviary.
+     * put bird in aviary
      */
     public boolean rescueBird(Bird bird) {
 
@@ -124,4 +124,12 @@ public class Conservatory {
 
         return inventory;
     }
+
+    public boolean placeInAviary(Bird bird, int aviaryIndex) {
+        if (bird == null || bird.isExtinct()) return false;
+        if (aviaryIndex < 0 || aviaryIndex >= aviaries.size()) return false;
+
+        return aviaries.get(aviaryIndex).addBird(bird); // uses compatibility rules
+    }
+
 }

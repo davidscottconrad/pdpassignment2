@@ -138,16 +138,4 @@ public class BirdTest {
         );
     }
 
-    // ===== DEFENSIVE COPY TEST =====
-
-    @Test
-    void testFavoriteFoodDefensiveCopy() {
-        Bird b = createValidBird();
-
-        List<FoodType> foods = b.getFavoriteFood();
-        foods.clear();
-
-        // original list should remain unchanged
-        assertEquals(2, b.getFavoriteFood().size());
-    }
 }

@@ -13,7 +13,8 @@ public class BirdOfPreyTest {
                 "Bald Eagle",
                 false,
                 2,
-                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS)
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),
+                2.2
         );
     }
 
@@ -23,7 +24,8 @@ public class BirdOfPreyTest {
                 "Red-Tailed Hawk",
                 false,
                 2,
-                List.of(FoodType.SMALL_MAMMALS, FoodType.INSECTS, FoodType.OTHER_BIRDS)
+                List.of(FoodType.SMALL_MAMMALS, FoodType.INSECTS, FoodType.OTHER_BIRDS),
+                4
         );
     }
 
@@ -34,7 +36,8 @@ public class BirdOfPreyTest {
                 false,
                 2,
                 List.of(FoodType.FISH, FoodType.SMALL_MAMMALS,
-                        FoodType.OTHER_BIRDS, FoodType.AQUATIC_INVERTEBRATES)
+                        FoodType.OTHER_BIRDS, FoodType.AQUATIC_INVERTEBRATES),
+                5
         );
     }
 
@@ -109,14 +112,14 @@ public class BirdOfPreyTest {
     @Test
     void testFoodListExactlyTwo() {
         BirdOfPrey b = new BirdOfPrey("Eddie", "Bald Eagle", false, 2,
-                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS));
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),1.2);
         assertEquals(2, b.getFavoriteFood().size());
     }
 
     @Test
     void testFoodListExactlyThree() {
         BirdOfPrey b = new BirdOfPrey("Eddie", "Bald Eagle", false, 2,
-                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS, FoodType.OTHER_BIRDS));
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS, FoodType.OTHER_BIRDS),1.2);
         assertEquals(3, b.getFavoriteFood().size());
     }
 
@@ -124,7 +127,7 @@ public class BirdOfPreyTest {
     void testFoodListExactlyFour() {
         BirdOfPrey b = new BirdOfPrey("Eddie", "Bald Eagle", false, 2,
                 List.of(FoodType.FISH, FoodType.SMALL_MAMMALS,
-                        FoodType.OTHER_BIRDS, FoodType.INSECTS));
+                        FoodType.OTHER_BIRDS, FoodType.INSECTS),1.4);
         assertEquals(4, b.getFavoriteFood().size());
     }
 
@@ -132,7 +135,7 @@ public class BirdOfPreyTest {
     void testFoodListTooSmallFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey("Eddie", "Bald Eagle", false, 2,
-                        List.of(FoodType.FISH))
+                        List.of(FoodType.FISH),1.5)
         );
     }
 
@@ -141,7 +144,7 @@ public class BirdOfPreyTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey("Eddie", "Bald Eagle", false, 2,
                         List.of(FoodType.FISH, FoodType.SMALL_MAMMALS, FoodType.OTHER_BIRDS,
-                                FoodType.INSECTS, FoodType.EGGS))
+                                FoodType.INSECTS, FoodType.EGGS),1.7)
         );
     }
 
@@ -153,7 +156,7 @@ public class BirdOfPreyTest {
     void testNullNameFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey(null, "Bald Eagle", false, 2,
-                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS))
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),7)
         );
     }
 
@@ -161,7 +164,7 @@ public class BirdOfPreyTest {
     void testEmptyNameFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey("", "Bald Eagle", false, 2,
-                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS))
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),8)
         );
     }
 
@@ -169,7 +172,7 @@ public class BirdOfPreyTest {
     void testNullSpeciesFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey("Eddie", null, false, 2,
-                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS))
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),3.5)
         );
     }
 
@@ -177,14 +180,14 @@ public class BirdOfPreyTest {
     void testEmptySpeciesFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey("Eddie", "", false, 2,
-                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS))
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),2.5)
         );
     }
 
     @Test
     void testNullFoodListFails() {
         assertThrows(NullPointerException.class, () ->
-                new BirdOfPrey("Eddie", "Bald Eagle", false, 2, null)
+                new BirdOfPrey("Eddie", "Bald Eagle", false, 2, null,2)
         );
     }
 
@@ -192,14 +195,33 @@ public class BirdOfPreyTest {
     void testNegativeWingsFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new BirdOfPrey("Eddie", "Bald Eagle", false, -1,
-                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS))
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),2)
         );
+    }
+
+    @Test
+    void testTalonFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new BirdOfPrey("Eddie", "Bald Eagle", false, -1,
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),-2)
+        );
+        assertThrows(IllegalArgumentException.class, () ->
+                new BirdOfPrey("Eddie", "Bald Eagle", false, -1,
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),0)
+
+        );
+        assertThrows(IllegalArgumentException.class, () ->
+                new BirdOfPrey("Eddie", "Bald Eagle", false, -1,
+                        List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),41)
+
+        );
+
     }
 
     @Test
     void testMultipleInvalidInputsFail() {
         assertThrows(Exception.class, () ->
-                new BirdOfPrey(null, null, false, -1, null)
+                new BirdOfPrey(null, null, false, -1, null,-1)
         );
     }
 

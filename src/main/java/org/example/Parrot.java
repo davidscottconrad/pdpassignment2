@@ -2,15 +2,12 @@ package org.example;
 
 import java.util.List;
 
-/**
- * Represents parrots with vocabulary ability.
- */
 public class Parrot extends Bird {
 
     private static final String BEAK_TYPE = "Curved";
     private static final boolean MIGRATES = true;
 
-    private final int vocabularySize;
+    private final int numberOfWords;
     private final String favoriteSaying;
 
     public Parrot(
@@ -19,7 +16,7 @@ public class Parrot extends Bird {
             boolean extinct,
             int numberOfWings,
             List<FoodType> foods,
-            int vocabularySize,
+            int numberOfWords,
             String favoriteSaying
     ) {
         super(
@@ -36,16 +33,16 @@ public class Parrot extends Bird {
             throw new IllegalArgumentException("Favorite saying cannot be null");
         }
 
-        if (vocabularySize < 0) {
+        if (numberOfWords < 0) {
             throw new IllegalArgumentException("Vocabulary size must be >= 0");
         }
 
-        this.vocabularySize = vocabularySize;
+        this.numberOfWords = numberOfWords;
         this.favoriteSaying = favoriteSaying;
     }
 
-    public int getVocabularySize() {
-        return vocabularySize;
+    public int getNumberOfWords() {
+        return numberOfWords;
     }
 
     public String getFavoriteSaying() {

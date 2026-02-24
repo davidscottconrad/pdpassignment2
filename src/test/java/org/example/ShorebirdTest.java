@@ -14,7 +14,9 @@ public class ShorebirdTest {
                 false,
                 2,
                 List.of(FoodType.FISH, FoodType.AQUATIC_INVERTEBRATES),
-                "Ocean Coast"
+                "Ocean Coast",
+                15,
+                5
         );
     }
 
@@ -25,7 +27,9 @@ public class ShorebirdTest {
                 false,
                 2,
                 List.of(FoodType.INSECTS, FoodType.AQUATIC_INVERTEBRATES, FoodType.SEEDS),
-                "Freshwater Lake"
+                "Freshwater Lake",
+                20,
+                4
         );
     }
 
@@ -37,14 +41,13 @@ public class ShorebirdTest {
                 2,
                 List.of(FoodType.FISH, FoodType.AQUATIC_INVERTEBRATES,
                         FoodType.INSECTS, FoodType.LARVAE),
-                "North Atlantic"
+                "North Atlantic",
+                12,
+                6
         );
     }
 
-    // =====================================================
     // CONSTRUCTOR — VALID CREATION
-    // =====================================================
-
     @Test
     void testMultipleValidShorebirdsCreation() {
         assertNotNull(puffin());
@@ -52,9 +55,7 @@ public class ShorebirdTest {
         assertNotNull(greatAuk());
     }
 
-    // =====================================================
-    // GETTER VALUE VERIFICATION (Point 2)
-    // =====================================================
+   // GETTER VALUE VERIFICATION
 
     @Test
     void testGetName() {
@@ -108,28 +109,74 @@ public class ShorebirdTest {
         assertTrue(africanJacana().getFavoriteFood().contains(FoodType.INSECTS));
     }
 
-    // =====================================================
-    // FOOD LIST BOUNDARY TESTS (Point 3)
-    // =====================================================
+    // LEG LENGTH AND BEAK LENGTH TESTS
+
+    @Test
+    void testGetLegLength() {
+        assertEquals(15, puffin().getLegLength());
+        assertEquals(20, africanJacana().getLegLength());
+        assertEquals(12, greatAuk().getLegLength());
+    }
+
+    @Test
+    void testGetBeakLength() {
+        assertEquals(5, puffin().getBeakLength());
+        assertEquals(4, africanJacana().getBeakLength());
+        assertEquals(6, greatAuk().getBeakLength());
+    }
+
+    @Test
+    void testZeroLegLengthFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Shorebird("Pepper", "Horned Puffin", false, 2,
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 0, 5)
+        );
+    }
+
+    @Test
+    void testNegativeLegLengthFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Shorebird("Pepper", "Horned Puffin", false, 2,
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", -1, 5)
+        );
+    }
+
+    @Test
+    void testZeroBeakLengthFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Shorebird("Pepper", "Horned Puffin", false, 2,
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 0)
+        );
+    }
+
+    @Test
+    void testNegativeBeakLengthFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Shorebird("Pepper", "Horned Puffin", false, 2,
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, -1)
+        );
+    }
+
+   // FOOD LIST BOUNDARY TESTS
 
     @Test
     void testFoodListExactlyTwo() {
         Shorebird s = new Shorebird("Pepper", "Horned Puffin", false, 2,
-                List.of(FoodType.FISH, FoodType.INSECTS), "Ocean");
+                List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 5);
         assertEquals(2, s.getFavoriteFood().size());
     }
 
     @Test
     void testFoodListExactlyThree() {
         Shorebird s = new Shorebird("Pepper", "Horned Puffin", false, 2,
-                List.of(FoodType.FISH, FoodType.INSECTS, FoodType.EGGS), "Ocean");
+                List.of(FoodType.FISH, FoodType.INSECTS, FoodType.EGGS), "Ocean", 15, 5);
         assertEquals(3, s.getFavoriteFood().size());
     }
 
     @Test
     void testFoodListExactlyFour() {
         Shorebird s = new Shorebird("Pepper", "Horned Puffin", false, 2,
-                List.of(FoodType.FISH, FoodType.INSECTS, FoodType.EGGS, FoodType.LARVAE), "Ocean");
+                List.of(FoodType.FISH, FoodType.INSECTS, FoodType.EGGS, FoodType.LARVAE), "Ocean", 15, 5);
         assertEquals(4, s.getFavoriteFood().size());
     }
 
@@ -137,7 +184,7 @@ public class ShorebirdTest {
     void testFoodListTooSmallFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", "Horned Puffin", false, 2,
-                        List.of(FoodType.FISH), "Ocean")
+                        List.of(FoodType.FISH), "Ocean", 15, 5)
         );
     }
 
@@ -146,19 +193,17 @@ public class ShorebirdTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", "Horned Puffin", false, 2,
                         List.of(FoodType.FISH, FoodType.INSECTS, FoodType.EGGS,
-                                FoodType.LARVAE, FoodType.SEEDS), "Ocean")
+                                FoodType.LARVAE, FoodType.SEEDS), "Ocean", 15, 5)
         );
     }
 
-    // =====================================================
-    // CONSTRUCTOR FAILURE TESTS (Point 4 & 5)
-    // =====================================================
+   // CONSTRUCTOR FAILURE TESTS
 
     @Test
     void testNullNameFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird(null, "Horned Puffin", false, 2,
-                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean")
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 5)
         );
     }
 
@@ -166,7 +211,7 @@ public class ShorebirdTest {
     void testEmptyNameFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("", "Horned Puffin", false, 2,
-                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean")
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 5)
         );
     }
 
@@ -174,7 +219,7 @@ public class ShorebirdTest {
     void testNullSpeciesFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", null, false, 2,
-                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean")
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 5)
         );
     }
 
@@ -182,7 +227,7 @@ public class ShorebirdTest {
     void testEmptySpeciesFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", "", false, 2,
-                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean")
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 5)
         );
     }
 
@@ -190,7 +235,7 @@ public class ShorebirdTest {
     void testNullWaterBodyFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", "Horned Puffin", false, 2,
-                        List.of(FoodType.FISH, FoodType.INSECTS), null)
+                        List.of(FoodType.FISH, FoodType.INSECTS), null, 15, 5)
         );
     }
 
@@ -198,14 +243,14 @@ public class ShorebirdTest {
     void testEmptyWaterBodyFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", "Horned Puffin", false, 2,
-                        List.of(FoodType.FISH, FoodType.INSECTS), "")
+                        List.of(FoodType.FISH, FoodType.INSECTS), "", 15, 5)
         );
     }
 
     @Test
     void testNullFoodListFails() {
         assertThrows(NullPointerException.class, () ->
-                new Shorebird("Pepper", "Horned Puffin", false, 2, null, "Ocean")
+                new Shorebird("Pepper", "Horned Puffin", false, 2, null, "Ocean", 15, 5)
         );
     }
 
@@ -213,13 +258,11 @@ public class ShorebirdTest {
     void testNegativeWingsFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Shorebird("Pepper", "Horned Puffin", false, -1,
-                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean")
+                        List.of(FoodType.FISH, FoodType.INSECTS), "Ocean", 15, 5)
         );
     }
 
-    // =====================================================
-    // INHERITANCE TEST (Point 6)
-    // =====================================================
+   // INHERITANCE TEST
 
     @Test
     void testBirdReferenceAccessesInheritedGetters() {

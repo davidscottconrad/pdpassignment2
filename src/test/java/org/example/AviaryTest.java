@@ -36,7 +36,9 @@ public class AviaryTest {
                     "Emu",     // species
                     false,
                     0,
-                    List.of(FoodType.SEEDS, FoodType.VEGETATION)
+                    List.of(FoodType.SEEDS, FoodType.VEGETATION),
+                    false,
+                    10
             );
         }
     }
@@ -51,12 +53,12 @@ public class AviaryTest {
                     "Eagle",   // species
                     false,
                     2,
-                    List.of(FoodType.SMALL_MAMMALS, FoodType.OTHER_BIRDS)
+                    List.of(FoodType.SMALL_MAMMALS, FoodType.OTHER_BIRDS),3.4
             );
         }
     }
 
-    // ---- BASIC TESTS ----
+    // BASIC TESTS
 
     @Test
     void testEmptyAviary() {
@@ -94,7 +96,6 @@ public class AviaryTest {
         assertFalse(a.addBird(extinct));
     }
 
-    // ---- CAPACITY TEST ----
 
     @Test
     void testCapacityLimit() {
@@ -133,7 +134,6 @@ public class AviaryTest {
         assertFalse(a.addBird(new TestBird("Duck", "Duck")));
     }
 
-    // ---- SIGN TEST ----
 
     @Test
     void testEmptySign() {

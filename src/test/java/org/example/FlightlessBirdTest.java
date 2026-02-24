@@ -13,7 +13,9 @@ public class FlightlessBirdTest {
                 "Kiwi",
                 false,
                 0,
-                List.of(FoodType.INSECTS, FoodType.LARVAE)
+                List.of(FoodType.INSECTS, FoodType.LARVAE),
+                false,
+                4
         );
     }
 
@@ -23,7 +25,9 @@ public class FlightlessBirdTest {
                 "Emu",
                 false,
                 0,
-                List.of(FoodType.INSECTS, FoodType.SEEDS, FoodType.VEGETATION)
+                List.of(FoodType.INSECTS, FoodType.SEEDS, FoodType.VEGETATION),
+                false,
+                150
         );
     }
 
@@ -33,24 +37,30 @@ public class FlightlessBirdTest {
                 "Moa",
                 true,
                 0,
-                List.of(FoodType.VEGETATION, FoodType.SEEDS, FoodType.BERRIES, FoodType.NUTS)
+                List.of(FoodType.VEGETATION, FoodType.SEEDS, FoodType.BERRIES, FoodType.NUTS),
+                false,
+                100
         );
     }
 
-    // =====================================================
-    // CONSTRUCTOR — VALID CREATION
-    // =====================================================
+    private FlightlessBird penguin(){
+        return new FlightlessBird("terry",
+                "penguin",
+                false,
+                0,
+                List.of(FoodType.FISH,FoodType.AQUATIC_INVERTEBRATES),
+                true,
+                100
+        );
+    }
 
+    //valid constructor
     @Test
     void testMultipleValidFlightlessBirdsCreation() {
         assertNotNull(kiwi());
         assertNotNull(emu());
         assertNotNull(moa());
     }
-
-    // =====================================================
-    // GETTER VALUE VERIFICATION (Point 2)
-    // =====================================================
 
     @Test
     void testGetName() {
@@ -67,6 +77,46 @@ public class FlightlessBirdTest {
     }
 
     @Test
+    void testFlippersTrue(){
+        assertEquals(true,penguin().getHasFlippers());
+        assertEquals(false,emu().getHasFlippers());
+
+    }
+
+    @Test
+    void testWeight(){
+        assertEquals(100,penguin().getWeight());
+        assertEquals(150,emu().getWeight());
+    }
+
+    @Test
+    void testWeightZeroOrNegativeFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new FlightlessBird("Tiny", "Kiwi", false, 0,
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),
+                        false,
+                        0)   // invalid: <= 0
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                new FlightlessBird("Tiny", "Kiwi", false, 0,
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),
+                        false,
+                        -5)  // invalid: negative
+        );
+    }
+
+    @Test
+    void testWeightTooLargeFails() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new FlightlessBird("Giant", "Emu", false, 0,
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),
+                        false,
+                        10001)  // invalid: > 10000
+        );
+    }
+
+    @Test
     void testGetNumberOfWings() {
         assertEquals(0, kiwi().getNumberOfWings());
         assertEquals(0, emu().getNumberOfWings());
@@ -79,6 +129,7 @@ public class FlightlessBirdTest {
         assertFalse(emu().isExtinct());
         assertTrue(moa().isExtinct());
     }
+
 
     @Test
     void testGetBeakType() {
@@ -108,21 +159,21 @@ public class FlightlessBirdTest {
     @Test
     void testFoodListExactlyTwo() {
         FlightlessBird b = new FlightlessBird("Kiki", "Kiwi", false, 0,
-                List.of(FoodType.INSECTS, FoodType.LARVAE));
+                List.of(FoodType.INSECTS, FoodType.LARVAE),false,20);
         assertEquals(2, b.getFavoriteFood().size());
     }
 
     @Test
     void testFoodListExactlyThree() {
         FlightlessBird b = new FlightlessBird("Kiki", "Kiwi", false, 0,
-                List.of(FoodType.INSECTS, FoodType.LARVAE, FoodType.SEEDS));
+                List.of(FoodType.INSECTS, FoodType.LARVAE, FoodType.SEEDS),false,20);
         assertEquals(3, b.getFavoriteFood().size());
     }
 
     @Test
     void testFoodListExactlyFour() {
         FlightlessBird b = new FlightlessBird("Kiki", "Kiwi", false, 0,
-                List.of(FoodType.INSECTS, FoodType.LARVAE, FoodType.SEEDS, FoodType.BERRIES));
+                List.of(FoodType.INSECTS, FoodType.LARVAE, FoodType.SEEDS, FoodType.BERRIES),false,20);
         assertEquals(4, b.getFavoriteFood().size());
     }
 
@@ -130,7 +181,7 @@ public class FlightlessBirdTest {
     void testFoodListTooSmallFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird("Kiki", "Kiwi", false, 0,
-                        List.of(FoodType.INSECTS))
+                        List.of(FoodType.INSECTS),false,20)
         );
     }
 
@@ -139,7 +190,7 @@ public class FlightlessBirdTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird("Kiki", "Kiwi", false, 0,
                         List.of(FoodType.INSECTS, FoodType.LARVAE, FoodType.SEEDS,
-                                FoodType.BERRIES, FoodType.NUTS))
+                                FoodType.BERRIES, FoodType.NUTS),false,20)
         );
     }
 
@@ -151,7 +202,7 @@ public class FlightlessBirdTest {
     void testNullNameFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird(null, "Kiwi", false, 0,
-                        List.of(FoodType.INSECTS, FoodType.LARVAE))
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),false,20)
         );
     }
 
@@ -159,7 +210,7 @@ public class FlightlessBirdTest {
     void testEmptyNameFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird("", "Kiwi", false, 0,
-                        List.of(FoodType.INSECTS, FoodType.LARVAE))
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),false,20)
         );
     }
 
@@ -167,7 +218,7 @@ public class FlightlessBirdTest {
     void testNullSpeciesFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird("Kiki", null, false, 0,
-                        List.of(FoodType.INSECTS, FoodType.LARVAE))
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),false,20)
         );
     }
 
@@ -175,14 +226,14 @@ public class FlightlessBirdTest {
     void testEmptySpeciesFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird("Kiki", "", false, 0,
-                        List.of(FoodType.INSECTS, FoodType.LARVAE))
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),false,10)
         );
     }
 
     @Test
     void testNullFoodListFails() {
         assertThrows(NullPointerException.class, () ->
-                new FlightlessBird("Kiki", "Kiwi", false, 0, null)
+                new FlightlessBird("Kiki", "Kiwi", false, 0, null,false,10)
         );
     }
 
@@ -190,14 +241,14 @@ public class FlightlessBirdTest {
     void testNegativeWingsFails() {
         assertThrows(IllegalArgumentException.class, () ->
                 new FlightlessBird("Kiki", "Kiwi", false, -1,
-                        List.of(FoodType.INSECTS, FoodType.LARVAE))
+                        List.of(FoodType.INSECTS, FoodType.LARVAE),false,20)
         );
     }
 
     @Test
     void testMultipleInvalidInputsFail() {
         assertThrows(Exception.class, () ->
-                new FlightlessBird(null, null, false, -1, null)
+                new FlightlessBird(null, null, false, -1, null,false,20)
         );
     }
 

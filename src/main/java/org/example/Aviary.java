@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a single aviary in the conservatory.
  * An aviary can house up to 5 birds, subject to compatibility rules.
  */
 public class Aviary {
@@ -43,9 +42,9 @@ public class Aviary {
         return birds.add(bird);
     }
 
-    /**
-     * Determines whether two birds can share an aviary.
-     */
+
+    // Determines whether two birds can share an aviary.
+
     private boolean areCompatible(Bird a, Bird b) {
 
         if (a instanceof FlightlessBird || b instanceof FlightlessBird) {
@@ -63,9 +62,6 @@ public class Aviary {
         return true;
     }
 
-    /**
-     * Returns a copy of the birds in this aviary.
-     */
     public List<Bird> getBirds() {
         return new ArrayList<>(birds);
     }
@@ -78,10 +74,7 @@ public class Aviary {
     }
 
     /**
-     * Returns a descriptive sign for guests that lists each bird housed in this aviary
-     * along with its defining characteristics and any interesting information.
-     *
-     * @return a formatted string describing all birds in this aviary
+     * @return a string describing all birds in this aviary
      */
     public String getSign() {
 
@@ -103,20 +96,20 @@ public class Aviary {
             sb.append("Extinct: ").append(b.isExtinct() ? "Yes" : "No").append("\n");
             sb.append("Favorite Foods: ").append(b.getFavoriteFood()).append("\n");
 
-            // Parrot-specific info
+            // Parrot
             if (b instanceof Parrot) {
                 Parrot p = (Parrot) b;
-                sb.append("Vocabulary Size: ").append(p.getVocabularySize()).append(" words\n");
+                sb.append("Vocabulary Size: ").append(p.getNumberOfWords()).append(" words\n");
                 sb.append("Favorite Saying: \"").append(p.getFavoriteSaying()).append("\"\n");
             }
 
-            // Water bird-specific info (Shorebird, Waterfowl)
+            // Water bird
             if (b instanceof WaterBird) {
                 WaterBird wb = (WaterBird) b;
                 sb.append("Water Body: ").append(wb.getWaterBody()).append("\n");
             }
 
-            // Pigeon-specific info
+            // Pigeon
             if (b instanceof Pigeon) {
                 Pigeon pg = (Pigeon) b;
                 sb.append("Domesticated: ").append(pg.isDomesticated() ? "Yes" : "No").append("\n");

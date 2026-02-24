@@ -40,7 +40,7 @@ public class ParrotTest {
 
         Parrot p = parrot();
 
-        assertEquals(100, p.getVocabularySize());
+        assertEquals(100, p.getNumberOfWords());
         assertEquals("Hello!", p.getFavoriteSaying());
     }
 

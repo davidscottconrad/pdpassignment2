@@ -12,7 +12,7 @@ public class Main {
 
         Conservatory conservatory = new Conservatory();
 
-        // 🦉 Owl
+        // Owl
         Bird owl = new Owl(
                 "Snowy Owl",
                 "Owl",
@@ -21,7 +21,7 @@ public class Main {
                 List.of(FoodType.SMALL_MAMMALS, FoodType.INSECTS)
         );
 
-        // 🦜 Parrot
+        // Parrot
         Bird parrot = new Parrot(
                 "African Grey",
                 "Parrot",
@@ -32,57 +32,134 @@ public class Main {
                 "Hello!"
         );
 
-        // 🦅 Bird of Prey
+        // Bird of Prey
         Bird eagle = new BirdOfPrey(
                 "Bald Eagle",
                 "Eagle",
                 false,
                 2,
-                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS)
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),4
         );
 
-        // 🥝 Flightless Bird
+        // Bird of Prey
+        Bird eagle3 = new BirdOfPrey(
+                "Bald Eagle",
+                "Eagle",
+                false,
+                2,
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),4
+        );
+
+        // Bird of Prey
+        Bird eagle2 = new BirdOfPrey(
+                "Bald Eagle",
+                "Eagle",
+                false,
+                2,
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),4
+        );
+
+        // Bird of Prey
+        Bird eagle4 = new BirdOfPrey(
+                "Bald Eagle",
+                "Eagle",
+                false,
+                2,
+                List.of(FoodType.FISH, FoodType.SMALL_MAMMALS),4.2
+        );
+
+        // Flightless Bird
         Bird kiwi = new FlightlessBird(
                 "Kiwi",
                 "Kiwi",
                 false,
                 0,
-                List.of(FoodType.INSECTS, FoodType.LARVAE)
+                List.of(FoodType.INSECTS, FoodType.LARVAE),
+                false,
+                20
         );
 
-        // 🦆 Waterfowl
+        // Waterfowl
         Bird duck = new Waterfowl(
                 "Mallard Duck",
                 "Duck",
                 false,
                 2,
                 List.of(FoodType.SEEDS, FoodType.AQUATIC_INVERTEBRATES),
-                "Freshwater Lake"
+                "Freshwater Lake",
+                10
         );
 
-        // 🌊 Shorebird
+        // Shorebird
         Bird puffin = new Shorebird(
                 "Horned Puffin",
                 "Puffin",
                 false,
                 2,
                 List.of(FoodType.FISH, FoodType.AQUATIC_INVERTEBRATES),
-                "Ocean Coast"
+                "Ocean Coast",
+                15,
+                5
         );
 
-        // 🏥 Rescue birds
+        Bird dodo = new Pigeon(
+                "Dodo",
+                "Dodo",
+                true,
+                2,
+                List.of("White", "Gray"),
+                false,
+                "None",
+                List.of(FoodType.SEEDS, FoodType.NUTS)
+
+        );
+
+        Bird grayPigion = new Pigeon(
+                "Jim",
+                "Gray Pigeon",
+                false,
+                2,
+                List.of("White", "Gray"),
+                false,
+                "None",
+                List.of(FoodType.SEEDS, FoodType.NUTS)
+
+        );
+
+        // Rescue birds
         conservatory.rescueBird(owl);
         conservatory.rescueBird(parrot);
         conservatory.rescueBird(eagle);
         conservatory.rescueBird(kiwi);
         conservatory.rescueBird(duck);
         conservatory.rescueBird(puffin);
+        conservatory.rescueBird(eagle3);
+        conservatory.rescueBird(eagle2);
+        conservatory.rescueBird(eagle2);
+        conservatory.rescueBird(eagle2);
+        conservatory.rescueBird(eagle2);
+        System.out.println("DODO -----------------");
+        System.out.println("DODO -----------------");
+        System.out.println("DODO -----------------");
+        System.out.println("DODO -----------------");
+        conservatory.rescueBird(dodo);
+        conservatory.rescueBird(grayPigion);
+        conservatory.rescueBird(grayPigion);
+        conservatory.rescueBird(grayPigion);
+        conservatory.rescueBird(grayPigion);
+        conservatory.rescueBird(grayPigion);
+        conservatory.rescueBird(grayPigion);
+        conservatory.placeInAviary(eagle, 6);
+        conservatory.placeInAviary(eagle2, 6);
+        conservatory.placeInAviary(eagle3, 6);
+        conservatory.placeInAviary(grayPigion, 6);
 
-        // 🔍 Lookup (by species)
+
+        // Lookup (by species)
         System.out.println("Owl is in Aviary: "
                 + conservatory.findBird("Owl"));
 
-        // 🪧 Signs for first few aviaries
+        //  Signs for first few aviaries
         System.out.println("\n--- Aviary Signs ---");
         for (int i = 0; i < 6; i++) {
             System.out.println("Aviary " + i + ":");
@@ -90,15 +167,15 @@ public class Main {
             System.out.println();
         }
 
-        // 🗺️ Map of aviaries
+        //  Map of aviaries
         System.out.println("--- Conservatory Map ---");
         System.out.println(conservatory.getMap());
 
-        // 📖 Alphabetical index
+        // Alphabetical index
         System.out.println("--- Bird Index ---");
         System.out.println(conservatory.getIndex());
 
-        // 🍽️ Food inventory
+        //  Food inventory
         Map<FoodType, Integer> inventory = conservatory.getFoodInventory();
 
         System.out.println("--- Food Inventory ---");
